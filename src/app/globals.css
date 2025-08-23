@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
+/* Design Tokens（参考 Wordly.org 风格） */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 默认主题 A - Wordly绿色 */
+  --color-brand: #6aaa64;
+  --color-brand-foreground: #ffffff;
+  --color-bg: #fafafa;
+  --color-card: #ffffff;
+  --color-text: #212937;
+  --color-muted: #e2e8f0;
+  --color-border: #dce2eb;
+  --color-success: #6aaa64;
+  --color-warning: #c9b458;
+  --color-danger: #dc2626;
+  --color-gray-light: #f1f5f9;
+  --color-gray-dark: #475569;
+
+  /* shadows - 更轻盈的阴影 */
+  --shadow-card: 0 2px 8px rgba(0,0,0,.04);
+  --shadow-hover: 0 4px 16px rgba(0,0,0,.08);
+  --shadow-button: 0 2px 4px rgba(0,0,0,.1);
+
+  /* 字体 */
+  --font-body: 'Inter', 'SF Pro Display', system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* 多主题支持 */
+[data-theme="A"] {
+  --color-brand: #6aaa64;
+  --color-bg: #fafafa;
+  --color-card: #ffffff;
+  --color-text: #212937;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="B"] {
+  --color-brand: #3b82f6;
+  --color-bg: #f0f9ff;
+  --color-card: #ffffff;
+  --color-text: #1e3a8a;
+}
+
+[data-theme="C"] {
+  --color-brand: #8b5cf6;
+  --color-bg: #faf5ff;
+  --color-card: #ffffff;
+  --color-text: #581c87;
+}
+
+[data-theme="D"] {
+  --color-brand: #f59e0b;
+  --color-bg: #fffbeb;
+  --color-card: #ffffff;
+  --color-text: #92400e;
+}
+
+[data-theme="E"] {
+  --color-brand: #ec4899;
+  --color-bg: #fdf2f8;
+  --color-card: #ffffff;
+  --color-text: #be185d;
+}
+
+@theme {
+  --color-brand: var(--color-brand);
+  --color-brand-foreground: var(--color-brand-foreground);
+  --color-bg: var(--color-bg);
+  --color-card: var(--color-card);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-gray-light: var(--color-gray-light);
+  --color-gray-dark: var(--color-gray-dark);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
 }
