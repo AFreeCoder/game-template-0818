@@ -1,5 +1,24 @@
 "use client";
 import React from "react";
+import { homepageContent } from "@/config/homepage-content";
+
+// 定义游戏对象类型
+interface GameItem {
+  name: string;
+  icon: string;
+  description: string;
+  slug?: string;
+  url?: string;
+}
+
+// 定义工具对象类型
+interface ToolItem {
+  title: string;
+  description: string;
+  icon: string;
+  buttonText: string;
+  url?: string;
+}
 
 // 先提供占位组件，后续迭代替换为真实实现
 function Div({ className = "", children, id, ...rest }: any) {
@@ -23,10 +42,20 @@ function Div({ className = "", children, id, ...rest }: any) {
   return <div className={className} id={id} {...domProps}>{children}</div>;
 }
 
+// 定义广告尺寸类型
+type AdSize = 'banner' | 'leaderboard' | 'rectangle' | 'mobile_banner' | 'large_mobile_banner' | 'responsive';
+
+interface AdSlotProps {
+  slotId: string;
+  size?: AdSize;
+  className?: string;
+  [key: string]: any;
+}
+
 // 简化的AdSlot组件 - 仅占位符
-function AdSlot({ slotId, size = "rectangle", className = "", ...props }: any) {
+function AdSlot({ slotId, size = "rectangle", className = "", ...props }: AdSlotProps) {
   // 广告尺寸配置
-  const adSizes = {
+  const adSizes: Record<AdSize, { width: number | string; height: number }> = {
     banner: { width: 728, height: 90 },
     leaderboard: { width: 970, height: 250 },
     rectangle: { width: 336, height: 280 },
@@ -172,7 +201,7 @@ export const PopularGames = ({ content, max, ...props }: any) => {
   const displayGames = games.slice(0, max || 32);
 
   // 处理游戏点击跳转
-  const handleGameClick = (game: any) => {
+  const handleGameClick = (game: GameItem) => {
     if (game.url) {
       window.open(game.url, '_blank');
     } else if (game.slug) {
@@ -185,7 +214,7 @@ export const PopularGames = ({ content, max, ...props }: any) => {
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-12 text-text">{title}</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {displayGames.map((game, index) => (
+          {displayGames.map((game: GameItem, index: number) => (
             <div
               key={index}
               onClick={() => handleGameClick(game)}
@@ -226,14 +255,14 @@ export const GameDesc = ({ words, ...props }: any) => (
 
 export const VariantGrid = ({ content, ...props }: any) => {
   const defaultVariants = [
-    { number: 4, label: '4 Letter Words', slug: 'wordle-4' },
-    { number: 5, label: '5 Letter Words', slug: 'wordle-5' },
-    { number: 6, label: '6 Letter Words', slug: 'wordle-6' },
-    { number: 7, label: '7 Letter Words', slug: 'wordle-7' },
-    { number: 8, label: '8 Letter Words', slug: 'wordle-8' },
-    { number: 9, label: '9 Letter Words', slug: 'wordle-9' },
-    { number: 10, label: '10 Letter Words', slug: 'wordle-10' },
-    { number: 11, label: '11 Letter Words', slug: 'wordle-11' },
+    { number: 4, label: '4 Letter Words', slug: 'wordle-4', description: 'Quick games with shorter words' },
+    { number: 5, label: '5 Letter Words', slug: 'wordle-5', description: 'Classic Wordle experience' },
+    { number: 6, label: '6 Letter Words', slug: 'wordle-6', description: 'More challenging puzzles' },
+    { number: 7, label: '7 Letter Words', slug: 'wordle-7', description: 'Advanced word challenges' },
+    { number: 8, label: '8 Letter Words', slug: 'wordle-8', description: 'Expert level difficulty' },
+    { number: 9, label: '9 Letter Words', slug: 'wordle-9', description: 'Master level puzzles' },
+    { number: 10, label: '10 Letter Words', slug: 'wordle-10', description: 'Ultimate word challenge' },
+    { number: 11, label: '11 Letter Words', slug: 'wordle-11', description: 'Maximum difficulty level' },
   ];
   
   const variants = content?.items || defaultVariants;
@@ -258,16 +287,24 @@ export const VariantGrid = ({ content, ...props }: any) => {
         <p className="text-xl text-gray-600 text-center mb-12">
           {subtitle}
         </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {variants.map((variant: any) => (
-            <button 
+            <div
               key={variant.number}
               onClick={() => handleVariantClick(variant)}
-              className="bg-brand text-brand-foreground py-4 px-4 rounded-xl font-bold text-lg hover:opacity-90 transition-opacity shadow-button text-center"
+              className="bg-white rounded-xl p-6 hover:shadow-hover transition-shadow cursor-pointer border border-border"
             >
-              <div className="text-2xl mb-2">{variant.number}</div>
-              <div className="text-xs">{variant.label}</div>
-            </button>
+              <div className="text-center">
+                <div className="text-4xl mb-4 font-bold text-brand">{variant.number}</div>
+                <h3 className="font-bold text-lg mb-2 text-text">{variant.label}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                  {variant.description || `Play with ${variant.number}-letter words`}
+                </p>
+                <button className="w-full bg-brand text-brand-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                  Play
+                </button>
+              </div>
+            </div>
           ))}
         </div>
       </div>
@@ -312,147 +349,50 @@ export const Languages = (props: any) => {
   );
 };
 
-export const Tools = (props: any) => {
-  const tools = [
-    {
-      name: 'Wordle Solver',
-      icon: '🧩',
-      desc: 'This Wordle Solver will help you find the hidden word if you get stuck. Enter a set of correct, valid and wrong letters and find out all possible answers.',
-      action: 'Find the Answer',
-      interactive: true,
-      type: 'solver'
-    },
-    {
-      name: 'Word Dictionary & Definitions',
-      icon: '📚',
-      desc: 'Look up word definitions, synonyms, and pronunciations. Perfect for learning new vocabulary and improving your word game skills.',
-      action: 'Search Dictionary',
-      interactive: true,
-      type: 'dictionary'
-    },
-    {
-      name: 'Wordly Generator',
-      icon: '⚙️',
-      desc: 'Generate your own Wordly puzzle with any word from 4 to 11 letters and challenge your friends! Can your friend guess the hidden word in 6 tries?',
-      action: 'Create Puzzle',
-      interactive: true,
-      type: 'generator'
-    },
-    {
-      name: 'Word Pattern Finder',
-      icon: '🔍',
-      desc: 'Find words that match specific patterns like _A_E_ or contain certain letters. Great for solving difficult puzzles and discovering new words.',
-      action: 'Try Pattern Finder',
-      interactive: true,
-      type: 'pattern'
-    },
-    {
-      name: 'Anagram Solver',
-      icon: '🔤',
-      desc: 'Enter your letters and find all possible words you can make. Perfect for word games, puzzles, and expanding your vocabulary.',
-      action: 'Solve Anagrams',
-      interactive: true,
-      type: 'anagram'
-    },
-    {
-      name: 'Wordly for Kids',
-      icon: '👶',
-      desc: 'This edition of the Wordly for kids contains a dictionary of words for children up to 8th grade and has a word length starting from 3 letters.',
-      action: 'Play Wordly for Kids',
-      interactive: false,
-      type: 'game'
-    }
-  ];
+export const Tools = ({ content, ...props }: any) => {
+  // 使用传入的content或homepage配置中的tools内容
+  const toolsConfig = content || homepageContent.tools;
+  const tools = toolsConfig.items || [];
+  const title = toolsConfig.title || "Word Game Tools & Resources";
 
-  // 简单的工具交互处理
-  const handleToolClick = (tool: any) => {
-    switch (tool.type) {
-      case 'solver':
-        alert('Opening Wordle Solver... (This would normally open a solver interface where you can enter known letters and get suggestions)');
-        break;
-      case 'dictionary':
-        const word = prompt('Enter a word to look up:');
-        if (word) {
-          alert(`Looking up "${word}"... (This would normally show definition, pronunciation, and synonyms)`);
-        }
-        break;
-      case 'generator':
-        alert('Opening Puzzle Generator... (This would normally let you create custom word puzzles to share with friends)');
-        break;
-      case 'pattern':
-        const pattern = prompt('Enter a pattern (use _ for unknown letters, e.g., _A_E_):');
-        if (pattern) {
-          alert(`Finding words matching "${pattern}"... (This would normally show all matching words)`);
-        }
-        break;
-      case 'anagram':
-        const letters = prompt('Enter your letters (e.g., EARTH):');
-        if (letters) {
-          alert(`Finding anagrams for "${letters}"... (This would normally show all possible words: HEART, HATER, etc.)`);
-        }
-        break;
-      default:
-        alert(`Opening ${tool.name}... (This would normally navigate to the appropriate page)`);
+  // 工具点击处理
+  const handleToolClick = (tool: ToolItem) => {
+    if (tool.url) {
+      if (tool.url.startsWith('http')) {
+        window.open(tool.url, '_blank');
+      } else {
+        window.location.href = tool.url;
+      }
+    } else {
+      // 对于没有URL的工具，显示占位提示
+      alert(`Opening ${tool.title}... (This feature will be available soon!)`);
     }
   };
   
   return (
     <Div id="tools" className="py-16 px-4 bg-bg" {...props}>
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-12 text-text">Word Game Tools & Resources</h2>
+        <h2 className="text-4xl font-bold text-center mb-12 text-text">{title}</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {tools.map((tool, i) => (
+          {tools.map((tool: ToolItem, i: number) => (
             <div key={i} className="bg-card rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border border-border">
               <div className="text-center">
                 <div className="text-4xl mb-4">{tool.icon}</div>
-                <h3 className="text-xl font-bold mb-3 text-text">{tool.name}</h3>
+                <h3 className="text-xl font-bold mb-3 text-text">{tool.title}</h3>
                 <p className="text-gray-600 mb-6 leading-relaxed text-sm">
-                  {tool.desc}
+                  {tool.description}
                 </p>
                 
-                {tool.interactive ? (
-                  <button 
-                    onClick={() => handleToolClick(tool)}
-                    className="w-full bg-brand text-brand-foreground px-4 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
-                  >
-                    {tool.action}
-                  </button>
-                ) : (
-                  <button className="w-full bg-gray-600 text-white px-4 py-3 rounded-lg font-medium hover:bg-gray-700 transition-colors">
-                    {tool.action}
-                  </button>
-                )}
+                <button 
+                  onClick={() => handleToolClick(tool)}
+                  className="w-full bg-brand text-brand-foreground px-4 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
+                >
+                  {tool.buttonText}
+                </button>
               </div>
             </div>
           ))}
-        </div>
-        
-        {/* 额外的工具提示 */}
-        <div className="mt-16 bg-blue-50 rounded-xl p-8 border border-blue-200">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold text-blue-900 mb-4">💡 Pro Tips for Word Games</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-              <div>
-                <h4 className="font-bold text-blue-800 mb-2">🎯 Strategy Tips:</h4>
-                <ul className="text-blue-700 space-y-1 text-sm">
-                  <li>• Start with words containing common vowels (A, E, I, O, U)</li>
-                  <li>• Use words with common consonants (R, S, T, L, N)</li>
-                  <li>• Pay attention to letter frequency patterns</li>
-                  <li>• Consider word endings like -ING, -ED, -ER</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold text-blue-800 mb-2">📈 Improve Your Skills:</h4>
-                <ul className="text-blue-700 space-y-1 text-sm">
-                  <li>• Play daily to build vocabulary consistently</li>
-                  <li>• Learn common 5-letter word patterns</li>
-                  <li>• Practice with different word lengths</li>
-                  <li>• Use our tools to discover new words</li>
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </Div>
