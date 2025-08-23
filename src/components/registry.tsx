@@ -352,8 +352,25 @@ export const Languages = (props: any) => {
 export const Tools = ({ content, ...props }: any) => {
   // 使用传入的content或homepage配置中的tools内容
   const toolsConfig = content || homepageContent.tools;
-  const tools = toolsConfig.items || [];
-  const title = toolsConfig.title || "Word Game Tools & Resources";
+  const tools = toolsConfig.items;
+  const title = toolsConfig.title;
+
+  // 按钮颜色配置
+  const getButtonColor = (index: number) => {
+    const colors = [
+      'bg-green-500 hover:bg-green-600',
+      'bg-blue-500 hover:bg-blue-600', 
+      'bg-orange-500 hover:bg-orange-600',
+      'bg-indigo-500 hover:bg-indigo-600'
+    ];
+    return colors[index % colors.length];
+  };
+
+  // 按钮图标配置
+  const getButtonIcon = (index: number) => {
+    const icons = ['💡', '⬆️', '👶', '🎮'];
+    return icons[index % icons.length];
+  };
 
   // 工具点击处理
   const handleToolClick = (tool: ToolItem) => {
@@ -371,23 +388,25 @@ export const Tools = ({ content, ...props }: any) => {
   
   return (
     <Div id="tools" className="py-16 px-4 bg-bg" {...props}>
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-12 text-text">{title}</h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="space-y-8">
           {tools.map((tool: ToolItem, i: number) => (
-            <div key={i} className="bg-card rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border border-border">
+            <div 
+              key={i} 
+              className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-gray-200"
+            >
               <div className="text-center">
-                <div className="text-4xl mb-4">{tool.icon}</div>
-                <h3 className="text-xl font-bold mb-3 text-text">{tool.title}</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed text-sm">
+                <h3 className="text-2xl font-bold mb-4 text-gray-900">{tool.title}</h3>
+                <p className="text-gray-600 leading-relaxed mb-6 max-w-2xl mx-auto">
                   {tool.description}
                 </p>
-                
                 <button 
                   onClick={() => handleToolClick(tool)}
-                  className="w-full bg-brand text-brand-foreground px-4 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
+                  className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all hover:scale-105 text-white ${getButtonColor(i)}`}
                 >
+                  <span className="text-lg">{getButtonIcon(i)}</span>
                   {tool.buttonText}
                 </button>
               </div>
