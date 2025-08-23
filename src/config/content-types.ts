@@ -22,9 +22,11 @@ export interface LanguageItem {
 }
 
 export interface VariantItem {
-  number: number;
-  label: string;
+  name: string;
+  icon: string;
+  description: string;
   slug?: string;
+  url?: string;
 }
 
 export interface ToolItem {

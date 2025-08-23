@@ -38,14 +38,14 @@ export const homepageContent: ContentConfig = {
     title: "Play Wordle with Various Number of Letters",
     subtitle: "Choose a word puzzle with the length of the hidden word from 4 to 11 letters.",
     items: [
-      { number: 4, label: "4 Letter Words", slug: "wordle-4" },
-      { number: 5, label: "5 Letter Words", slug: "wordle-5" },
-      { number: 6, label: "6 Letter Words", slug: "wordle-6" },
-      { number: 7, label: "7 Letter Words", slug: "wordle-7" },
-      { number: 8, label: "8 Letter Words", slug: "wordle-8" },
-      { number: 9, label: "9 Letter Words", slug: "wordle-9" },
-      { number: 10, label: "10 Letter Words", slug: "wordle-10" },
-      { number: 11, label: "11 Letter Words", slug: "wordle-11" }
+      { name: "4 Letter Words", icon: "4️⃣", description: "Quick games with shorter words", slug: "wordle-4" },
+      { name: "5 Letter Words", icon: "5️⃣", description: "Classic Wordle experience", slug: "wordle-5" },
+      { name: "6 Letter Words", icon: "6️⃣", description: "More challenging puzzles", slug: "wordle-6" },
+      { name: "7 Letter Words", icon: "7️⃣", description: "Advanced word challenges", slug: "wordle-7" },
+      { name: "8 Letter Words", icon: "8️⃣", description: "Expert level difficulty", slug: "wordle-8" },
+      { name: "9 Letter Words", icon: "9️⃣", description: "Master level puzzles", slug: "wordle-9" },
+      { name: "🔟 Letter Words", icon: "🔟", description: "Ultimate word challenge", slug: "wordle-10" },
+      { name: "11 Letter Words", icon: "🔢", description: "Maximum difficulty level", slug: "wordle-11" }
     ]
   },
 

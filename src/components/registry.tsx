@@ -255,14 +255,14 @@ export const GameDesc = ({ words, ...props }: any) => (
 
 export const VariantGrid = ({ content, ...props }: any) => {
   const defaultVariants = [
-    { number: 4, label: '4 Letter Words', slug: 'wordle-4', description: 'Quick games with shorter words' },
-    { number: 5, label: '5 Letter Words', slug: 'wordle-5', description: 'Classic Wordle experience' },
-    { number: 6, label: '6 Letter Words', slug: 'wordle-6', description: 'More challenging puzzles' },
-    { number: 7, label: '7 Letter Words', slug: 'wordle-7', description: 'Advanced word challenges' },
-    { number: 8, label: '8 Letter Words', slug: 'wordle-8', description: 'Expert level difficulty' },
-    { number: 9, label: '9 Letter Words', slug: 'wordle-9', description: 'Master level puzzles' },
-    { number: 10, label: '10 Letter Words', slug: 'wordle-10', description: 'Ultimate word challenge' },
-    { number: 11, label: '11 Letter Words', slug: 'wordle-11', description: 'Maximum difficulty level' },
+    { name: "4 Letter Words", icon: "4️⃣", description: "Quick games with shorter words", slug: "wordle-4" },
+    { name: "5 Letter Words", icon: "5️⃣", description: "Classic Wordle experience", slug: "wordle-5" },
+    { name: "6 Letter Words", icon: "6️⃣", description: "More challenging puzzles", slug: "wordle-6" },
+    { name: "7 Letter Words", icon: "7️⃣", description: "Advanced word challenges", slug: "wordle-7" },
+    { name: "8 Letter Words", icon: "8️⃣", description: "Expert level difficulty", slug: "wordle-8" },
+    { name: "9 Letter Words", icon: "9️⃣", description: "Master level puzzles", slug: "wordle-9" },
+    { name: "🔟 Letter Words", icon: "🔟", description: "Ultimate word challenge", slug: "wordle-10" },
+    { name: "11 Letter Words", icon: "🔢", description: "Maximum difficulty level", slug: "wordle-11" },
   ];
   
   const variants = content?.items || defaultVariants;
@@ -288,17 +288,17 @@ export const VariantGrid = ({ content, ...props }: any) => {
           {subtitle}
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {variants.map((variant: any) => (
+          {variants.map((variant: any, index: number) => (
             <div
-              key={variant.number}
+              key={variant.slug || index}
               onClick={() => handleVariantClick(variant)}
               className="bg-white rounded-xl p-6 hover:shadow-hover transition-shadow cursor-pointer border border-border"
             >
               <div className="text-center">
-                <div className="text-4xl mb-4 font-bold text-brand">{variant.number}</div>
-                <h3 className="font-bold text-lg mb-2 text-text">{variant.label}</h3>
+                <div className="text-4xl mb-4">{variant.icon}</div>
+                <h3 className="font-bold text-lg mb-2 text-text">{variant.name}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                  {variant.description || `Play with ${variant.number}-letter words`}
+                  {variant.description}
                 </p>
                 <button className="w-full bg-brand text-brand-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-opacity">
                   Play
