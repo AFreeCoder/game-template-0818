@@ -1,4 +1,4 @@
-import { siteConfig } from "@/config/site-config";
+import { siteConfig, type PageConfig } from "@/config/site-config";
 import { PageRenderer } from "@/app/_layout/renderer";
 import { generateGameMetadata } from "@/lib/seo";
 import { GamePageJsonLd } from "@/components/seo/jsonld";
@@ -43,13 +43,13 @@ export default async function GamePage({ params }: GamePageProps) {
   
   if (!page) {
     // 如果没有具体配置，使用默认的游戏页面配置
-    const defaultGamePage = {
+    const defaultGamePage: PageConfig = {
       path: `/games/${slug}`,
       sections: [
         { key: 'Hero', visible: true, props: { ctaPrimary: 'Play Now', gameTitle: slug } },
         { key: 'GameDesc', props: { words: 120 } },
         { key: 'Ad', props: { slotId: 'GAME-AD-1' } },
-        { key: 'VariantGrid', visible: true },
+        { key: 'PopularGames', visible: true, props: { max: 12, useContent: 'popularGames' } },
         { key: 'HowToPlay', visible: true },
         { key: 'FAQ', visible: true, props: { min: 5 } },
         { key: 'Ad', props: { slotId: 'GAME-AD-2' } },

@@ -128,6 +128,10 @@ export interface ContentConfig {
 export interface GamePageContent {
   hero: HeroContent;
   gameDesc: GameDescContent;
+  popularGames: {
+    title: string;
+    games: GameItem[];
+  };
   faq: {
     title: string;
     items: FAQItem[];

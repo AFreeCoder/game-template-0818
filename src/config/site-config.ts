@@ -51,13 +51,12 @@ export const siteConfig: SiteConfig = {
     {
       path: `/games/[slug]`,
       sections: [
-        // 按规范顺序：Hero → AdSlot-1 → PopularGames → GameDesc → VariantGrid → AdSlot-2 → HowToPlay → FAQ → Vote → Social
+        // 按规范顺序：Hero → AdSlot-1 → PopularGames → GameDesc → AdSlot-2 → HowToPlay → FAQ → Vote → Social
         { key: 'Hero', visible: true, props: { ctaPrimary: 'Play Now', useContent: 'hero' } },
         { key: 'Ad', props: { slotId: 'GAME-AD-1', size: 'rectangle' } }, // Hero下
-        { key: 'PopularGames', visible: true, props: { max: 6, useContent: 'popularGames' } },
+        { key: 'PopularGames', visible: true, props: { max: 12, useContent: 'popularGames' } },
         { key: 'GameDesc', props: { words: 120, useContent: 'gameDesc' } }, // 详情页推荐120-150词
-        { key: 'VariantGrid', visible: true, props: { useContent: 'variants' } },
-        { key: 'Ad', props: { slotId: 'GAME-AD-2', size: 'banner' } }, // VariantGrid下或HowToPlay上方
+        { key: 'Ad', props: { slotId: 'GAME-AD-2', size: 'banner' } }, // PopularGames下或HowToPlay上方
         { key: 'HowToPlay', visible: true, props: { useContent: 'howToPlay' } },
         { key: 'FAQ', visible: true, props: { min: 3, useContent: 'faq' } }, // 规范要求详情页≥3条FAQ
         { key: 'Vote' }, 

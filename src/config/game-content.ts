@@ -23,6 +23,24 @@ export const defaultGameContent: GamePageContent = {
     ]
   },
 
+  popularGames: {
+    title: "Play Other Games",
+    games: [
+      { name: 'Word Blast', icon: '💥', description: 'Drag the blocks and blast the words!', slug: 'word-blast' },
+      { name: 'Squares Game', icon: '⬜', description: 'Find words in a 4x4 grid.', slug: 'squares-game' },
+      { name: 'Combinations', icon: '🔤', description: 'Combine letters and create words', slug: 'combinations' },
+      { name: 'Spelling Bee', icon: '🐝', description: 'Make words with 7 letters', slug: 'spelling-bee' },
+      { name: 'Strands Game', icon: '🧩', description: 'Solve a 6x8 letter grid', slug: 'strands-game' },
+      { name: 'Connections', icon: '🔗', description: 'Group words by topic', slug: 'connections' },
+      { name: 'Phrazle', icon: '💭', description: 'Guess the Phrase', slug: 'phrazle' },
+      { name: 'Dordle', icon: '2️⃣', description: 'Solve 2 Wordles at once', slug: 'dordle' },
+      { name: 'Quordle', icon: '4️⃣', description: 'Solve 4 Wordles simultaneously', slug: 'quordle' },
+      { name: 'Octordle', icon: '8️⃣', description: 'Challenge with 8 words at once', slug: 'octordle' },
+      { name: 'Semantle', icon: '🧠', description: 'Guess words by semantic similarity', slug: 'semantle' },
+      { name: 'Absurdle', icon: '🎭', description: 'The adversarial word game', slug: 'absurdle' }
+    ]
+  },
+
   faq: {
     title: "Game FAQ",
     items: [
@@ -61,21 +79,6 @@ export const defaultGameContent: GamePageContent = {
     ]
   },
 
-  variants: {
-    title: "Try Other Word Lengths",
-    subtitle: "Challenge yourself with different word lengths from 4 to 11 letters.",
-    items: [
-      { number: 4, label: "4 Letters", slug: "wordle-4" },
-      { number: 5, label: "5 Letters", slug: "wordle-5" },
-      { number: 6, label: "6 Letters", slug: "wordle-6" },
-      { number: 7, label: "7 Letters", slug: "wordle-7" },
-      { number: 8, label: "8 Letters", slug: "wordle-8" },
-      { number: 9, label: "9 Letters", slug: "wordle-9" },
-      { number: 10, label: "10 Letters", slug: "wordle-10" },
-      { number: 11, label: "11 Letters", slug: "wordle-11" }
-    ]
-  },
-
   howToPlay: {
     title: "How to Play",
     description: "Learn the basics of this word guessing game with our step-by-step guide.",
@@ -110,6 +113,18 @@ export const defaultGameContent: GamePageContent = {
       { name: "Twitter", buttonText: "Share on Twitter", color: "bg-blue-500" },
       { name: "Facebook", buttonText: "Share on Facebook", color: "bg-blue-600" }
     ]
+  },
+
+  variants: {
+    title: "Try Different Word Lengths",
+    subtitle: "Challenge yourself with words of different lengths.",
+    items: [
+      { name: '4 Letter Words', icon: '4️⃣', description: 'Quick games with shorter words', slug: 'wordle-4' },
+      { name: '5 Letter Words', icon: '5️⃣', description: 'Classic Wordle experience', slug: 'wordle-5' },
+      { name: '6 Letter Words', icon: '6️⃣', description: 'More challenging puzzles', slug: 'wordle-6' },
+      { name: '7 Letter Words', icon: '7️⃣', description: 'Advanced word challenges', slug: 'wordle-7' },
+      { name: '8 Letter Words', icon: '8️⃣', description: 'Expert level difficulty', slug: 'wordle-8' }
+    ]
   }
 };
 
@@ -117,6 +132,7 @@ export const defaultGameContent: GamePageContent = {
 type GameSpecificConfig = {
   hero?: Partial<HeroContent>;
   gameDesc?: Partial<GameDescContent>;
+  popularGames?: Partial<GamePageContent['popularGames']>;
   faq?: Partial<GamePageContent['faq']>;
   variants?: Partial<GamePageContent['variants']>;
   howToPlay?: Partial<HowToPlayContent>;
@@ -559,6 +575,7 @@ export function getGameContent(gameSlug: string): GamePageContent {
   return {
     hero: { ...defaultGameContent.hero, ...specific.hero },
     gameDesc: { ...defaultGameContent.gameDesc, ...specific.gameDesc },
+    popularGames: specific.popularGames ? { ...defaultGameContent.popularGames, ...specific.popularGames } : defaultGameContent.popularGames,
     faq: specific.faq ? { ...defaultGameContent.faq, ...specific.faq } : defaultGameContent.faq,
     variants: specific.variants ? { ...defaultGameContent.variants, ...specific.variants } : defaultGameContent.variants,
     howToPlay: specific.howToPlay ? { ...defaultGameContent.howToPlay, ...specific.howToPlay } : defaultGameContent.howToPlay,
