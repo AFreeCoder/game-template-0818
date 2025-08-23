@@ -156,6 +156,92 @@ export function BreadcrumbJsonLd({ items }: BreadcrumbJsonLdProps) {
   );
 }
 
+// 详情页组合的JSON-LD（@graph格式）
+interface GamePageJsonLdProps {
+  game: {
+    name: string;
+    description: string;
+    url: string;
+    image?: string;
+  };
+  faqs: Array<{
+    question: string;
+    answer: string;
+  }>;
+  breadcrumbs: Array<{
+    name: string;
+    url: string;
+  }>;
+}
+
+export function GamePageJsonLd({ game, faqs, breadcrumbs }: GamePageJsonLdProps) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      // Game Schema
+      {
+        '@type': 'Game',
+        '@id': `${game.url}#game`,
+        name: game.name,
+        description: game.description,
+        url: game.url,
+        image: game.image,
+        inLanguage: 'en',
+        genre: ['Word', 'Puzzle'],
+        applicationCategory: 'BrowserGame',
+        operatingSystem: 'Web Browser',
+        browserRequirements: 'Modern web browser with JavaScript enabled',
+        gamePlatform: 'Web',
+        playMode: 'SinglePlayer',
+        accessibilityFeature: ['keyboard navigation', 'screen reader support'],
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Wordly',
+          url: 'https://wordly.org',
+        },
+      },
+      // FAQ Schema
+      {
+        '@type': 'FAQPage',
+        '@id': `${game.url}#faq`,
+        mainEntity: faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+      // Breadcrumb Schema
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${game.url}#breadcrumb`,
+        itemListElement: breadcrumbs.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      },
+    ],
+  };
+
+  return (
+    <Script
+      id="game-page-jsonld"
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
 // 网站组织信息的JSON-LD
 export function OrganizationJsonLd() {
   const jsonLd = {

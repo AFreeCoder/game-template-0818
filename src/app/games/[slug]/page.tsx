@@ -1,9 +1,10 @@
 import { siteConfig } from "@/config/site-config";
 import { PageRenderer } from "@/app/_layout/renderer";
 import { generateGameMetadata } from "@/lib/seo";
-import { GameJsonLd, FAQJsonLd, BreadcrumbJsonLd } from "@/components/seo/jsonld";
+import { GamePageJsonLd } from "@/components/seo/jsonld";
 import { ContentProvider } from "@/components/content-provider";
 import { getGameContent } from "@/config/game-content";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -57,37 +58,49 @@ export default async function GamePage({ params }: GamePageProps) {
       ]
     };
     
-    return (
-      <>
-        <GameJsonLd 
-          name={gameTitle}
-          description={gameDescription}
-          url={gameUrl}
-          image={`https://wordly.org/api/og?game=${slug}`}
-        />
-        <FAQJsonLd faqs={gameFAQs} />
-        <BreadcrumbJsonLd items={breadcrumbItems} />
-        <ContentProvider content={gameContent}>
-          <main className="bg-bg">
-            <PageRenderer sections={defaultGamePage.sections} />
-          </main>
-        </ContentProvider>
-      </>
-    );
+      return (
+    <>
+      <GamePageJsonLd
+        game={{
+          name: gameTitle,
+          description: gameDescription,
+          url: gameUrl,
+          image: `https://wordly.org/api/og?game=${slug}`
+        }}
+        faqs={gameFAQs}
+        breadcrumbs={breadcrumbItems}
+      />
+      <ContentProvider content={gameContent}>
+        <main className="bg-bg">
+          {/* 面包屑导航 - 仅在详情页显示 */}
+          <div className="max-w-6xl mx-auto px-4 pt-4">
+            <Breadcrumb items={breadcrumbItems} />
+          </div>
+          <PageRenderer sections={defaultGamePage.sections} />
+        </main>
+      </ContentProvider>
+    </>
+  );
   }
 
   return (
     <>
-      <GameJsonLd 
-        name={gameTitle}
-        description={gameDescription}
-        url={gameUrl}
-        image={`https://wordly.org/api/og?game=${slug}`}
+      <GamePageJsonLd
+        game={{
+          name: gameTitle,
+          description: gameDescription,
+          url: gameUrl,
+          image: `https://wordly.org/api/og?game=${slug}`
+        }}
+        faqs={gameFAQs}
+        breadcrumbs={breadcrumbItems}
       />
-      <FAQJsonLd faqs={gameFAQs} />
-      <BreadcrumbJsonLd items={breadcrumbItems} />
       <ContentProvider content={gameContent}>
         <main className="bg-bg">
+          {/* 面包屑导航 - 仅在详情页显示 */}
+          <div className="max-w-6xl mx-auto px-4 pt-4">
+            <Breadcrumb items={breadcrumbItems} />
+          </div>
           <PageRenderer sections={page.sections} />
         </main>
       </ContentProvider>

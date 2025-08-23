@@ -40,19 +40,17 @@ export interface HeroContent {
   languageCode: string;
   gameBoardDescription: string;
   keyboardDescription: string;
+  gameTitle?: string;
+  customDescription?: string;
 }
 
-export interface WordFinderContent {
-  title: string;
-  description: string;
-  buttonText: string;
-  icon: string;
-}
+
 
 export interface GameDescContent {
   title: string;
   description: string;
   highlightTerms: string[];
+  gameSpecificRules?: string[];
 }
 
 export interface HowToPlayContent {
@@ -91,7 +89,6 @@ export interface SocialContent {
 
 export interface ContentConfig {
   hero: HeroContent;
-  wordFinder: WordFinderContent;
   popularGames: {
     title: string;
     games: GameItem[];
@@ -122,13 +119,8 @@ export interface ContentConfig {
 
 // 游戏页面专用内容配置
 export interface GamePageContent {
-  hero: HeroContent & {
-    gameTitle?: string;
-    customDescription?: string;
-  };
-  gameDesc: GameDescContent & {
-    gameSpecificRules?: string[];
-  };
+  hero: HeroContent;
+  gameDesc: GameDescContent;
   faq: {
     title: string;
     items: FAQItem[];

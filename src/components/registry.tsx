@@ -23,147 +23,37 @@ function Div({ className = "", children, id, ...rest }: any) {
   return <div className={className} id={id} {...domProps}>{children}</div>;
 }
 
-// 高级AdSlot组件 - CLS保护
+// 简化的AdSlot组件 - 仅占位符
 function AdSlot({ slotId, size = "rectangle", className = "", ...props }: any) {
-  const [isVisible, setIsVisible] = React.useState(false);
-  const [hasConsent, setHasConsent] = React.useState(false);
-  const [isFirstScreen, setIsFirstScreen] = React.useState(false);
-  const adRef = React.useRef<HTMLDivElement>(null);
-
   // 广告尺寸配置
   const adSizes = {
     banner: { width: 728, height: 90 },
-    leaderboard: { width: 728, height: 90 },
-    rectangle: { width: 300, height: 250 },
-    mobile_banner: { width: 320, height: 50 },
+    leaderboard: { width: 970, height: 250 },
+    rectangle: { width: 336, height: 280 },
+    mobile_banner: { width: 320, height: 100 },
     large_mobile_banner: { width: 320, height: 100 },
-    responsive: { minHeight: 100 },
+    responsive: { width: '100%', height: 100 },
   };
 
   const currentSize = adSizes[size] || adSizes.rectangle;
 
-  React.useEffect(() => {
-    // 检查是否在首屏
-    const checkFirstScreen = () => {
-      if (adRef.current) {
-        const rect = adRef.current.getBoundingClientRect();
-        setIsFirstScreen(rect.top < window.innerHeight);
-      }
-    };
-
-    // 检查用户同意状态
-    const checkConsent = () => {
-      try {
-        const consent = localStorage.getItem('cookie-consent');
-        const consentData = consent ? JSON.parse(consent) : null;
-        setHasConsent(consentData?.ads === true);
-      } catch {
-        setHasConsent(false);
-      }
-    };
-
-    checkFirstScreen();
-    checkConsent();
-
-    // 监听同意状态变化
-    const handleConsentChange = () => checkConsent();
-    window.addEventListener('consent-updated', handleConsentChange);
-
-    return () => {
-      window.removeEventListener('consent-updated', handleConsentChange);
-    };
-  }, []);
-
-  React.useEffect(() => {
-    if (!hasConsent) return;
-
-    // 懒加载观察器
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !isVisible) {
-            // 首屏广告延迟加载
-            if (isFirstScreen) {
-              setTimeout(() => setIsVisible(true), 1500);
-            } else {
-              setIsVisible(true);
-            }
-          }
-        });
-      },
-      { 
-        rootMargin: '100px',
-        threshold: 0.1 
-      }
-    );
-
-    if (adRef.current) {
-      observer.observe(adRef.current);
-    }
-
-    return () => {
-      if (adRef.current) {
-        observer.unobserve(adRef.current);
-      }
-    };
-  }, [hasConsent, isFirstScreen, isVisible]);
-
-  // 如果没有同意，显示占位符
-  if (!hasConsent) {
-    return (
-      <div className={`flex justify-center ${className}`}>
-        <div 
-          ref={adRef}
-          className="flex items-center justify-center bg-gray-100 border border-gray-200 rounded-lg"
-          style={{ 
-            width: size === 'responsive' ? '100%' : currentSize.width,
-            height: currentSize.height || currentSize.minHeight,
-            minHeight: currentSize.minHeight,
-            maxWidth: size === 'responsive' ? '728px' : 'auto'
-          }}
-          {...props}
-        >
-          <div className="text-center text-gray-500 text-sm">
-            <div className="text-xs mb-1">📢 Advertisement</div>
-            <div className="text-xs opacity-70">Enable ads in privacy settings</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className={`flex justify-center ${className}`}>
       <div 
-        ref={adRef}
-        className="ad-container relative bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"
+        className="flex items-center justify-center bg-gray-100 border border-gray-200 rounded-lg"
         style={{ 
-          width: size === 'responsive' ? '100%' : currentSize.width,
-          height: currentSize.height || currentSize.minHeight,
-          minHeight: currentSize.minHeight,
-          maxWidth: size === 'responsive' ? '728px' : 'auto'
+          width: currentSize.width,
+          height: currentSize.height,
+          maxWidth: size === 'responsive' ? '970px' : 'auto'
         }}
         {...props}
       >
-      {isVisible ? (
-        <div className="w-full h-full flex items-center justify-center">
-          <div className="text-center text-gray-500 text-sm">
-            <div className="text-xs mb-1">📢 AdSlot {slotId}</div>
-            <div className="text-xs opacity-70">
-              {currentSize.width ? `${currentSize.width}×${currentSize.height}` : 'Responsive'}
-            </div>
-            <div className="text-xs mt-2 opacity-50">
-              {isFirstScreen ? '(Above fold - delayed)' : '(Lazy loaded)'}
-            </div>
+        <div className="text-center text-gray-500 text-sm">
+          <div className="text-xs mb-1">📢 Advertisement Placeholder</div>
+          <div className="text-xs opacity-70">
+            {slotId} - {typeof currentSize.width === 'number' ? `${currentSize.width}×${currentSize.height}` : 'Responsive'}
           </div>
         </div>
-      ) : (
-        <div className="w-full h-full flex items-center justify-center">
-          <div className="text-center text-gray-400 text-xs">
-            <div>📍 Ad Loading...</div>
-          </div>
-        </div>
-      )}
       </div>
     </div>
   );
@@ -360,7 +250,7 @@ export const VariantGrid = ({ content, ...props }: any) => {
   };
   
   return (
-    <Div className="py-16 px-4 bg-card" {...props}>
+    <Div id="variant-grid" className="py-16 px-4 bg-card" {...props}>
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-4 text-text">
           {title}
@@ -428,43 +318,142 @@ export const Tools = (props: any) => {
       name: 'Wordle Solver',
       icon: '🧩',
       desc: 'This Wordle Solver will help you find the hidden word if you get stuck. Enter a set of correct, valid and wrong letters and find out all possible answers.',
-      action: 'Find the Answer'
+      action: 'Find the Answer',
+      interactive: true,
+      type: 'solver'
+    },
+    {
+      name: 'Word Dictionary & Definitions',
+      icon: '📚',
+      desc: 'Look up word definitions, synonyms, and pronunciations. Perfect for learning new vocabulary and improving your word game skills.',
+      action: 'Search Dictionary',
+      interactive: true,
+      type: 'dictionary'
     },
     {
       name: 'Wordly Generator',
       icon: '⚙️',
       desc: 'Generate your own Wordly puzzle with any word from 4 to 11 letters and challenge your friends! Can your friend guess the hidden word in 6 tries?',
-      action: 'Create Puzzle'
+      action: 'Create Puzzle',
+      interactive: true,
+      type: 'generator'
+    },
+    {
+      name: 'Word Pattern Finder',
+      icon: '🔍',
+      desc: 'Find words that match specific patterns like _A_E_ or contain certain letters. Great for solving difficult puzzles and discovering new words.',
+      action: 'Try Pattern Finder',
+      interactive: true,
+      type: 'pattern'
+    },
+    {
+      name: 'Anagram Solver',
+      icon: '🔤',
+      desc: 'Enter your letters and find all possible words you can make. Perfect for word games, puzzles, and expanding your vocabulary.',
+      action: 'Solve Anagrams',
+      interactive: true,
+      type: 'anagram'
     },
     {
       name: 'Wordly for Kids',
       icon: '👶',
       desc: 'This edition of the Wordly for kids contains a dictionary of words for children up to 8th grade and has a word length starting from 3 letters.',
-      action: 'Play Wordly for Kids'
-    },
-    {
-      name: '398 Wordle Spinoffs',
-      icon: '🎮',
-      desc: 'Play different games like Wordle. Explore the most extensive list of Wordle spinoffs, which currently includes 398 games.',
-      action: 'Explore Games'
+      action: 'Play Wordly for Kids',
+      interactive: false,
+      type: 'game'
     }
   ];
+
+  // 简单的工具交互处理
+  const handleToolClick = (tool: any) => {
+    switch (tool.type) {
+      case 'solver':
+        alert('Opening Wordle Solver... (This would normally open a solver interface where you can enter known letters and get suggestions)');
+        break;
+      case 'dictionary':
+        const word = prompt('Enter a word to look up:');
+        if (word) {
+          alert(`Looking up "${word}"... (This would normally show definition, pronunciation, and synonyms)`);
+        }
+        break;
+      case 'generator':
+        alert('Opening Puzzle Generator... (This would normally let you create custom word puzzles to share with friends)');
+        break;
+      case 'pattern':
+        const pattern = prompt('Enter a pattern (use _ for unknown letters, e.g., _A_E_):');
+        if (pattern) {
+          alert(`Finding words matching "${pattern}"... (This would normally show all matching words)`);
+        }
+        break;
+      case 'anagram':
+        const letters = prompt('Enter your letters (e.g., EARTH):');
+        if (letters) {
+          alert(`Finding anagrams for "${letters}"... (This would normally show all possible words: HEART, HATER, etc.)`);
+        }
+        break;
+      default:
+        alert(`Opening ${tool.name}... (This would normally navigate to the appropriate page)`);
+    }
+  };
   
   return (
-    <Div className="py-16 px-4 bg-bg" {...props}>
-      <div className="max-w-6xl mx-auto space-y-16">
-        {tools.map((tool, i) => (
-          <div key={i} className="text-center">
-            <h2 className="text-4xl font-bold mb-4 text-text">{tool.name}</h2>
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              {tool.desc}
-            </p>
-            <button className="bg-brand text-brand-foreground px-8 py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-opacity shadow-button">
-              <span className="text-2xl mr-3">{tool.icon}</span>
-              {tool.action}
-            </button>
+    <Div id="tools" className="py-16 px-4 bg-bg" {...props}>
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-4xl font-bold text-center mb-12 text-text">Word Game Tools & Resources</h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {tools.map((tool, i) => (
+            <div key={i} className="bg-card rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border border-border">
+              <div className="text-center">
+                <div className="text-4xl mb-4">{tool.icon}</div>
+                <h3 className="text-xl font-bold mb-3 text-text">{tool.name}</h3>
+                <p className="text-gray-600 mb-6 leading-relaxed text-sm">
+                  {tool.desc}
+                </p>
+                
+                {tool.interactive ? (
+                  <button 
+                    onClick={() => handleToolClick(tool)}
+                    className="w-full bg-brand text-brand-foreground px-4 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
+                  >
+                    {tool.action}
+                  </button>
+                ) : (
+                  <button className="w-full bg-gray-600 text-white px-4 py-3 rounded-lg font-medium hover:bg-gray-700 transition-colors">
+                    {tool.action}
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        {/* 额外的工具提示 */}
+        <div className="mt-16 bg-blue-50 rounded-xl p-8 border border-blue-200">
+          <div className="text-center">
+            <h3 className="text-2xl font-bold text-blue-900 mb-4">💡 Pro Tips for Word Games</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+              <div>
+                <h4 className="font-bold text-blue-800 mb-2">🎯 Strategy Tips:</h4>
+                <ul className="text-blue-700 space-y-1 text-sm">
+                  <li>• Start with words containing common vowels (A, E, I, O, U)</li>
+                  <li>• Use words with common consonants (R, S, T, L, N)</li>
+                  <li>• Pay attention to letter frequency patterns</li>
+                  <li>• Consider word endings like -ING, -ED, -ER</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-bold text-blue-800 mb-2">📈 Improve Your Skills:</h4>
+                <ul className="text-blue-700 space-y-1 text-sm">
+                  <li>• Play daily to build vocabulary consistently</li>
+                  <li>• Learn common 5-letter word patterns</li>
+                  <li>• Practice with different word lengths</li>
+                  <li>• Use our tools to discover new words</li>
+                </ul>
+              </div>
+            </div>
           </div>
-        ))}
+        </div>
       </div>
     </Div>
   );
@@ -690,7 +679,6 @@ export const Social = (props: any) => (
 export const registry: Record<string, React.ComponentType<any>> = {
   Hero,
   Ad,
-  WordFinder,
   PopularGames,
   GameDesc,
   VariantGrid,

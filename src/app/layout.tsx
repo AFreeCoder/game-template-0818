@@ -6,6 +6,7 @@ import { NavBar } from "@/components/navbar";
 import { ThemeToggleBar } from "@/components/theme-toggle-bar";
 import { Footer } from "@/components/footer";
 import { AdScript } from "@/components/ads/ad-script";
+import { CookieConsentBanner } from "@/components/cookie-consent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,11 +47,12 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-bg text-text font-body`}
       >
-        <AdScript />
-        <NavBar />
-        {children}
-        <Footer />
-        <ThemeToggleBar />
+            <AdScript />
+    <NavBar />
+    {children}
+    <Footer />
+    <ThemeToggleBar />
+    <CookieConsentBanner />
       </body>
     </html>
   );

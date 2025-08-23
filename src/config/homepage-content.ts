@@ -8,12 +8,7 @@ export const homepageContent: ContentConfig = {
     keyboardDescription: "Virtual keyboard for entering letters in the word guessing game"
   },
 
-  wordFinder: {
-    title: "Word Finder",
-    description: "A smart assistant for word search and puzzle solving. Find words by pattern, length, or letters.",
-    buttonText: "Try Word Finder",
-    icon: "🔍"
-  },
+
 
   popularGames: {
     title: "Play Other Games",
@@ -29,21 +24,14 @@ export const homepageContent: ContentConfig = {
       { name: "Quordle", icon: "4️⃣", description: "Solve 4 Wordles simultaneously", slug: "quordle" },
       { name: "Octordle", icon: "8️⃣", description: "Challenge with 8 words at once", slug: "octordle" },
       { name: "Semantle", icon: "🧠", description: "Guess words by semantic similarity", slug: "semantle" },
-      { name: "Absurdle", icon: "🎭", description: "The adversarial word game", slug: "absurdle" },
-      { name: "Wordscapes", icon: "🌄", description: "Connect letters to form words", slug: "wordscapes" },
-      { name: "Word Cookies", icon: "🍪", description: "Swipe letters to bake word cookies", slug: "word-cookies" },
-      { name: "Boggle", icon: "🎲", description: "Find words in a letter grid", slug: "boggle" },
-      { name: "Scrabble", icon: "📝", description: "Classic crossword board game", slug: "scrabble" },
-      { name: "Anagrams", icon: "🔄", description: "Rearrange letters to form words", slug: "anagrams" },
-      { name: "Crossword", icon: "✏️", description: "Solve daily crossword puzzles", slug: "crossword" },
-      { name: "Word Search", icon: "🔍", description: "Find hidden words in letter grids", slug: "word-search" }
+      { name: "Absurdle", icon: "🎭", description: "The adversarial word game", slug: "absurdle" }
     ]
   },
 
   gameDesc: {
     title: "The rules are very simple:",
-    description: "You have to guess the hidden word (from 4 to 11 letters) in 6 tries. To get started, just type any word on the first line. If the letter is guessed correctly and is in the correct place, it will be highlighted in green, if the letter is in the word, but in the wrong place - in yellow, and if the letter is not in the word, it will remain gray.",
-    highlightTerms: ["green", "yellow", "gray", "6 tries", "hidden word"]
+    description: "You have to guess the hidden word (from 4 to 11 letters) in 6 tries. To get started, just type any word on the first line. If the letter is guessed correctly and is in the correct place, it will be highlighted in green, if the letter is in the word, but in the wrong place - in yellow, and if the letter is not in the word, it will remain gray. Can you guess the hidden word in 6 tries? This addictive word puzzle game combines strategy, vocabulary skills, and logical thinking. Each guess provides valuable clues to help you narrow down the possibilities. Whether you're a word game beginner or an expert, Wordly offers the perfect challenge to test your linguistic abilities while having fun.",
+    highlightTerms: ["green", "yellow", "gray", "6 tries", "hidden word", "strategy", "vocabulary skills", "logical thinking"]
   },
 
   variants: {
@@ -112,7 +100,7 @@ export const homepageContent: ContentConfig = {
 
   howToPlay: {
     title: "How to play",
-    description: "You have to guess the hidden word in 6 tries and the color of the letters changes to show how close you are.",
+    description: "You have to guess the hidden word in 6 tries and the color of the letters changes to show how close you are. To start the game, just enter any word, for example:",
     exampleWord: ["T", "A", "B", "L", "E"],
     examples: [
       { letter: "T", status: "absent", description: "T, B aren't in the target word at all." },

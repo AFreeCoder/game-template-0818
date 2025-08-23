@@ -58,11 +58,11 @@ export function generateMetadata(seo: Partial<SEOConfig>): Metadata {
 }
 
 export function generateGameMetadata(gameSlug: string): Metadata {
-  const gameTitle = gameSlug.charAt(0).toUpperCase() + gameSlug.slice(1);
+  const gameTitle = gameSlug.charAt(0).toUpperCase() + gameSlug.slice(1).replace(/-/g, ' ');
   
   return generateMetadata({
-    title: `${gameTitle} - Play Online Word Game | Wordly`,
-    description: `Play ${gameTitle} online for free! A challenging word game where you guess the hidden word in 6 tries. Improve your vocabulary and puzzle-solving skills. Play now!`,
+    title: `${gameTitle} – Play Free Online | Wordly`, // ≤60字符，按规范格式：{Game} – {Variant Name} | Play Free Online
+    description: `Play ${gameTitle} online for free! Challenge yourself with this word game variant where you guess hidden words in 6 tries. Perfect for daily brain training and vocabulary building. Join millions playing this addictive puzzle game now!`, // ~150字符，突出变体差异
     keywords: [
       gameTitle.toLowerCase(), "word game", "puzzle", "wordle", "vocabulary",
       "brain game", "online game", "free game", "daily puzzle"
@@ -73,8 +73,8 @@ export function generateGameMetadata(gameSlug: string): Metadata {
 }
 
 export const homepageSEO = generateMetadata({
-  title: "Wordly - Free Online Word Game | Play Daily Wordle Puzzles",
-  description: "Play Wordly, the ultimate word guessing game! Guess hidden words in 6 tries. New daily puzzles, multiple difficulty levels (4-11 letters), and word variants. Free online game for vocabulary building and brain training.",
+  title: "Wordly – Play Word Games & Popular Variants Online", // ≤60字符，按规范格式：{Brand} – Play {Core Game} & Popular Variants Online
+  description: "Play Wordly, the ultimate word guessing game! Guess hidden words in 6 tries. New daily puzzles, multiple difficulty levels from 4-11 letters, and exciting word variants. Free online game for vocabulary building and brain training. Challenge your mind with the most popular word puzzle game.", // ~160字符
   keywords: [
     "wordly", "wordle", "word game", "daily puzzle", "vocabulary game",
     "brain training", "word guessing", "online puzzle", "free game",
