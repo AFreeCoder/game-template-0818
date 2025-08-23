@@ -87,6 +87,10 @@ export interface SocialContent {
   }>;
 }
 
+export interface FooterContent {
+  feedbackEmail: string;
+}
+
 export interface ContentConfig {
   hero: HeroContent;
   popularGames: {
@@ -115,6 +119,7 @@ export interface ContentConfig {
   };
   vote: VoteContent;
   social: SocialContent;
+  footer: FooterContent;
 }
 
 // 游戏页面专用内容配置

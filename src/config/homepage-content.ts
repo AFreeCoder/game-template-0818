@@ -182,5 +182,9 @@ export const homepageContent: ContentConfig = {
       { name: "Twitter", buttonText: "Twitter", color: "bg-blue-500" },
       { name: "Facebook", buttonText: "Facebook", color: "bg-blue-600" }
     ]
+  },
+
+  footer: {
+    feedbackEmail: "feedback@wordly.org"
   }
 };
