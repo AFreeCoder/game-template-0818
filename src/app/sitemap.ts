@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next';
+import { brandConfig } from '@/config/brand-config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://wordly.org';
+  const baseUrl = brandConfig.baseUrl;
   
   // 基础页面
   const routes = [

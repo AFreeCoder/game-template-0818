@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import React from "react";
+import { brandConfig } from "@/config/brand-config";
 
 export function NavBar() {
   const [availableSections, setAvailableSections] = React.useState<string[]>([]);
@@ -68,7 +69,7 @@ export function NavBar() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link href="/" className="text-2xl font-bold text-text hover:text-brand transition-colors">
-              Wordly
+              {brandConfig.siteName}
             </Link>
           </div>
           <div className="hidden md:flex items-center space-x-8">

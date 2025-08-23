@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { homepageContent } from "@/config/homepage-content";
+import { brandConfig } from "@/config/brand-config";
 
 // 定义游戏对象类型
 interface GameItem {
@@ -132,7 +133,12 @@ export const Hero = ({ ctaPrimary, gameTitle, content, ...props }: any) => {
       <div className="max-w-lg mx-auto">
         {/* Logo */}
         <div className="text-center mb-6">
-          <img src="/wordly-logo.svg" alt="Wordly" className="mx-auto mb-2" style={{width: '150px', height: 'auto'}} />
+          <img 
+            src={brandConfig.logo.path} 
+            alt={brandConfig.logo.alt} 
+            className="mx-auto mb-2" 
+            style={{width: brandConfig.logo.width, height: brandConfig.logo.height}} 
+          />
           <p className="text-lg text-gray-600">EN</p>
         </div>
         
@@ -480,69 +486,26 @@ export const HowToPlay = ({ variantOnly, ...props }: any) => (
   </Div>
 );
 
-export const FAQ = ({ min, variantOnly, ...props }: any) => {
-  const faqs = [
-    {
-      q: "What are the rules of the Wordly game?",
-      a: "The main goal of the game is to guess the hidden word in 6 tries. In each line, you need to enter any word from 4 to 11 letters to find out what letters are in the target word. Depending on which word you entered, the letters will be highlighted in three colors."
-    },
-    {
-      q: "What is the best word to start the game?",
-      a: "At the beginning of the game, try to use a word without repeating letters and with as many vowels as possible, such as the word \"RADIO\". However, mathematician Grant Sanderson found that the best starting word is \"CRANE\" or \"SLOTH\", which includes frequently used letters."
-    },
-    {
-      q: "What dictionary are you using?",
-      a: "In American English, we use a dictionary from the Letterpress word list that includes a list of ~275,000 words. This dictionary is constantly updated with new words based on real feedback from people."
-    },
-    {
-      q: "Why did I get a \"Word not found\" message?",
-      a: "This alert message means that the given word was not found in our word bank. Try another word, or if you think the word is correct, let us know."
-    },
-    {
-      q: "How to change the entered letter?",
-      a: "If you want to change an incorrectly entered letter, just press the \"Backspace\" button, but remember that you cannot change the entered word."
-    },
-    {
-      q: "Can I download the Wordly game?",
-      a: "Of course, our game is available for free on AppStore and Google Play."
-    },
-    {
-      q: "Can I guess a word to challenge my friends?",
-      a: "Certainly! Just click on the icon (W+) in the top left corner, then guess any word from 4 to 11 letters (without spaces, hyphens, apostrophes) and click the \"Copy Link\" button."
-    },
-    {
-      q: "Can I play in different languages?",
-      a: "We have developed many versions of the Wordly Game for different languages and dictionaries. Now you can play in American English, UK English, Spanish, French, German, Portuguese, Italian, Dutch, Russian, Polish, Swedish, Irish, Czech, Greek, Turkish, Indonesian, and Filipino."
-    },
-    {
-      q: "The game seems easy to me. Can I make it harder?",
-      a: "You can make the game harder by turning on \"Hard Mode\" in the settings. Then any revealed hints must be used in subsequent guesses."
-    },
-    {
-      q: "Can kids play Wordly?",
-      a: "Wordly is suitable for all ages. This game will be especially useful for children to develop memory and logical thinking skills. We have developed a special edition for kids with a dictionary for children up to 8th grade."
-    },
-    {
-      q: "The hidden word was incorrect. Can you fix this?",
-      a: "If you think that the hidden word is wrong or incorrect, let us know. We will definitely fix this as soon as possible."
-    }
-  ];
+export const FAQ = ({ content, min, variantOnly, ...props }: any) => {
+  // 使用传入的content或homepage配置中的FAQ内容
+  const faqConfig = content || homepageContent.faq;
+  const faqs = faqConfig.items || [];
   
   const displayedFaqs = variantOnly ? faqs.slice(0, min || 3) : faqs.slice(0, min || 11);
   
   return (
     <Div id="faq" className="py-16 px-4 bg-card" {...props}>
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-12 text-text">Frequently Asked Questions</h2>
+        <h2 className="text-4xl font-bold text-center mb-12 text-text">{faqConfig.title}</h2>
         <div className="space-y-4">
-          {displayedFaqs.map((faq, i) => (
+          {displayedFaqs.map((faq: any, i: number) => (
             <details key={i} className="bg-white border border-border rounded-xl p-6 hover:shadow-hover transition-shadow">
               <summary className="font-bold text-lg cursor-pointer text-text flex items-center">
                 <span className="mr-3 text-brand">{i + 1}.</span>
-                {faq.q}
+                {faq.question}
               </summary>
               <div className="mt-4 text-gray-700 leading-relaxed">
-                {faq.a}
+                {faq.answer}
               </div>
             </details>
           ))}

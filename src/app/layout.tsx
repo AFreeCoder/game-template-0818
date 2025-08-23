@@ -7,6 +7,8 @@ import { ThemeToggleBar } from "@/components/theme-toggle-bar";
 import { Footer } from "@/components/footer";
 import { AdScript } from "@/components/ads/ad-script";
 import { CookieConsentBanner } from "@/components/cookie-consent";
+import { brandConfig } from "@/config/brand-config";
+import { seoConfig } from "@/config/seo-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,16 +22,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Wordly - Free Online Word Game",
-    template: "%s | Wordly"
+    default: seoConfig.defaultTitle,
+    template: seoConfig.titleTemplate
   },
-  description: "Play Wordly, the free online word guessing game! Guess hidden words in 6 tries. Daily puzzles, multiple difficulty levels, and educational word games.",
-  keywords: "wordly, wordle, word game, daily puzzle, vocabulary, brain training",
-  authors: [{ name: "Wordly Team" }],
-  creator: "Wordly",
-  publisher: "Wordly",
-  robots: "index,follow",
-  metadataBase: new URL("https://wordly.org"),
+  description: seoConfig.defaultDescription,
+  keywords: seoConfig.keywords.join(", "),
+  authors: [{ name: brandConfig.author.name }],
+  creator: brandConfig.author.creator,
+  publisher: brandConfig.author.publisher,
+  robots: seoConfig.robots,
+  metadataBase: new URL(brandConfig.baseUrl),
 };
 
 export default async function RootLayout({

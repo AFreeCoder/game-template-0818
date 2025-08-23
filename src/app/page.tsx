@@ -4,6 +4,7 @@ import { homepageSEO } from "@/lib/seo";
 import { ItemListJsonLd, OrganizationJsonLd } from "@/components/seo/jsonld";
 import { ContentProvider } from "@/components/content-provider";
 import { homepageContent } from "@/config/homepage-content";
+import { brandConfig } from "@/config/brand-config";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = homepageSEO;
@@ -14,7 +15,7 @@ export default function Home() {
   // 流行游戏列表数据（用于JSON-LD）
   const popularGames = homepageContent.popularGames.games.map(game => ({
     name: game.name,
-    url: `https://wordly.org/games/${game.slug || game.name.toLowerCase().replace(/\s+/g, '-')}`,
+    url: `${brandConfig.baseUrl}/games/${game.slug || game.name.toLowerCase().replace(/\s+/g, '-')}`,
     description: game.description
   }));
   

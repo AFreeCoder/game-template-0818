@@ -4,6 +4,7 @@ import { generateGameMetadata } from "@/lib/seo";
 import { GamePageJsonLd } from "@/components/seo/jsonld";
 import { ContentProvider } from "@/components/content-provider";
 import { getGameContent } from "@/config/game-content";
+import { brandConfig } from "@/config/brand-config";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -25,13 +26,13 @@ export default async function GamePage({ params }: GamePageProps) {
   
   // 游戏信息
   const gameTitle = gameContent.hero.gameTitle || slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ');
-  const gameUrl = `https://wordly.org/games/${slug}`;
+  const gameUrl = `${brandConfig.baseUrl}/games/${slug}`;
   const gameDescription = gameContent.hero.customDescription || `Play ${gameTitle} online for free! A challenging word game where you guess the hidden word in 6 tries.`;
   
   // 面包屑导航数据
   const breadcrumbItems = [
-    { name: "Home", url: "https://wordly.org" },
-    { name: "Games", url: "https://wordly.org/games" },
+    { name: "Home", url: brandConfig.baseUrl },
+    { name: "Games", url: `${brandConfig.baseUrl}/games` },
     { name: gameTitle, url: gameUrl },
   ];
   
@@ -65,7 +66,7 @@ export default async function GamePage({ params }: GamePageProps) {
           name: gameTitle,
           description: gameDescription,
           url: gameUrl,
-          image: `https://wordly.org/api/og?game=${slug}`
+          image: `${brandConfig.baseUrl}/api/og?game=${slug}`
         }}
         faqs={gameFAQs}
         breadcrumbs={breadcrumbItems}
@@ -90,7 +91,7 @@ export default async function GamePage({ params }: GamePageProps) {
           name: gameTitle,
           description: gameDescription,
           url: gameUrl,
-          image: `https://wordly.org/api/og?game=${slug}`
+          image: `${brandConfig.baseUrl}/api/og?game=${slug}`
         }}
         faqs={gameFAQs}
         breadcrumbs={breadcrumbItems}

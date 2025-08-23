@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { brandConfig } from '@/config/brand-config';
 
 interface BaseJsonLd {
   '@context': string;
@@ -83,7 +84,7 @@ export function GameJsonLd({ name, description, url, image }: GameJsonLdProps) {
     publisher: {
       '@type': 'Organization',
       name: 'Wordly',
-      url: 'https://wordly.org',
+      url: brandConfig.baseUrl,
     },
   };
 
@@ -203,7 +204,7 @@ export function GamePageJsonLd({ game, faqs, breadcrumbs }: GamePageJsonLdProps)
         publisher: {
           '@type': 'Organization',
           name: 'Wordly',
-          url: 'https://wordly.org',
+          url: brandConfig.baseUrl,
         },
       },
       // FAQ Schema
@@ -247,18 +248,18 @@ export function OrganizationJsonLd() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Wordly',
-    url: 'https://wordly.org',
-    logo: 'https://wordly.org/logo.png',
+    name: brandConfig.siteName,
+    url: brandConfig.baseUrl,
+    logo: `${brandConfig.baseUrl}/logo.png`,
     description: 'Free online word games and puzzles platform',
     sameAs: [
-      'https://twitter.com/wordly',
-      'https://facebook.com/wordly',
+      brandConfig.social.twitter,
+      brandConfig.social.facebook,
     ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      email: 'support@wordly.org',
+      email: brandConfig.contact.supportEmail,
     },
   };
 

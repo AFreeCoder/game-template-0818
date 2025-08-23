@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next';
+import { brandConfig } from '@/config/brand-config';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://wordly.org';
+  const baseUrl = brandConfig.baseUrl;
   
   return {
     rules: [

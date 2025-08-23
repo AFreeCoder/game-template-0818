@@ -1,5 +1,6 @@
 "use client";
 import { homepageContent } from "@/config/homepage-content";
+import { brandConfig } from "@/config/brand-config";
 
 export function Footer() {
   const feedbackEmail = homepageContent.footer.feedbackEmail;
@@ -8,7 +9,7 @@ export function Footer() {
     <footer className="bg-gray-100 border-t border-border py-8 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-center items-center gap-6 text-gray-600">
-          <span>Wordly.org © 2025</span>
+          <span>{brandConfig.company.copyright} © {brandConfig.company.year}</span>
           <span className="text-gray-400">|</span>
           <a 
             href={`mailto:${feedbackEmail}?subject=Wordly Feedback`} 
