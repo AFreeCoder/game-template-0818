@@ -22,7 +22,7 @@ interface ToolItem {
 }
 
 // 先提供占位组件，后续迭代替换为真实实现
-function Div({ className = "", children, id, ...rest }: any) {
+function Div({ className, children, id, ...rest }: any) {
   // 过滤掉不应该传递到DOM的属性
   const { 
     slotId, 
@@ -40,7 +40,7 @@ function Div({ className = "", children, id, ...rest }: any) {
     ...domProps 
   } = rest;
   
-  return <div className={className} id={id} {...domProps}>{children}</div>;
+  return <div className={className || ""} id={id} {...domProps}>{children}</div>;
 }
 
 // 定义广告尺寸类型
@@ -54,7 +54,7 @@ interface AdSlotProps {
 }
 
 // 简化的AdSlot组件 - 仅占位符
-function AdSlot({ slotId, size = "rectangle", className = "", ...props }: AdSlotProps) {
+function AdSlot({ slotId, size, className, ...props }: AdSlotProps) {
   // 广告尺寸配置
   const adSizes: Record<AdSize, { width: number | string; height: number }> = {
     banner: { width: 728, height: 90 },
@@ -65,10 +65,10 @@ function AdSlot({ slotId, size = "rectangle", className = "", ...props }: AdSlot
     responsive: { width: '100%', height: 100 },
   };
 
-  const currentSize = adSizes[size] || adSizes.rectangle;
+  const currentSize = adSizes[size || "rectangle"];
 
   return (
-    <div className={`flex justify-center ${className}`}>
+    <div className={`flex justify-center ${className || ""}`}>
       <div 
         className="flex items-center justify-center bg-gray-100 border border-gray-200 rounded-lg"
         style={{ 
@@ -189,22 +189,14 @@ export const Hero = ({ ctaPrimary, gameTitle, content, ...props }: any) => {
   );
 };
 
-export const Ad = ({ slotId, size = "rectangle", className = "my-4", ...props }: any) => (
-  <AdSlot slotId={slotId} size={size} className={className} {...props} />
+export const Ad = ({ slotId, size, className, ...props }: any) => (
+  <AdSlot slotId={slotId} size={size || "rectangle"} className={className || "my-4"} {...props} />
 );
 
 export const PopularGames = ({ content, max, ...props }: any) => {
-  // 如果没有传入content，使用默认配置
-  const defaultGames = [
-    { name: 'Word Blast', icon: '💥', description: 'Drag the blocks and blast the words!', slug: 'word-blast' },
-    { name: 'Squares Game', icon: '⬜', description: 'Find words in a 4x4 grid.', slug: 'squares-game' },
-    { name: 'Combinations', icon: '🔤', description: 'Combine letters and create words', slug: 'combinations' },
-    { name: 'Spelling Bee', icon: '🐝', description: 'Make words with 7 letters', slug: 'spelling-bee' }
-  ];
-  
-  const games = content?.games || defaultGames;
-  const title = content?.title || "Play Other Games";
-  const displayGames = games.slice(0, max || 32);
+  const games = content?.games || [];
+  const title = content?.title || "";
+  const displayGames = games.slice(0, max || games.length);
 
   // 处理游戏点击跳转
   const handleGameClick = (game: GameItem) => {
@@ -260,20 +252,9 @@ export const GameDesc = ({ words, ...props }: any) => (
 );
 
 export const VariantGrid = ({ content, ...props }: any) => {
-  const defaultVariants = [
-    { name: "4 Letter Words", icon: "4️⃣", description: "Quick games with shorter words", slug: "wordle-4" },
-    { name: "5 Letter Words", icon: "5️⃣", description: "Classic Wordle experience", slug: "wordle-5" },
-    { name: "6 Letter Words", icon: "6️⃣", description: "More challenging puzzles", slug: "wordle-6" },
-    { name: "7 Letter Words", icon: "7️⃣", description: "Advanced word challenges", slug: "wordle-7" },
-    { name: "8 Letter Words", icon: "8️⃣", description: "Expert level difficulty", slug: "wordle-8" },
-    { name: "9 Letter Words", icon: "9️⃣", description: "Master level puzzles", slug: "wordle-9" },
-    { name: "🔟 Letter Words", icon: "🔟", description: "Ultimate word challenge", slug: "wordle-10" },
-    { name: "11 Letter Words", icon: "🔢", description: "Maximum difficulty level", slug: "wordle-11" },
-  ];
-  
-  const variants = content?.items || defaultVariants;
-  const title = content?.title || "Play Wordle with Various Number of Letters";
-  const subtitle = content?.subtitle || "Choose a word puzzle with the length of the hidden word from 4 to 11 letters.";
+  const variants = content?.items || [];
+  const title = content?.title || "";
+  const subtitle = content?.subtitle || "";
 
   // 处理变体点击跳转
   const handleVariantClick = (variant: any) => {
@@ -356,10 +337,9 @@ export const Languages = (props: any) => {
 };
 
 export const Tools = ({ content, ...props }: any) => {
-  // 使用传入的content或homepage配置中的tools内容
-  const toolsConfig = content || homepageContent.tools;
-  const tools = toolsConfig.items;
-  const title = toolsConfig.title;
+  const toolsConfig = content || {};
+  const tools = toolsConfig.items || [];
+  const title = toolsConfig.title || "";
 
   // 按钮颜色配置
   const getButtonColor = (index: number) => {
@@ -487,16 +467,15 @@ export const HowToPlay = ({ variantOnly, ...props }: any) => (
 );
 
 export const FAQ = ({ content, min, variantOnly, ...props }: any) => {
-  // 使用传入的content或homepage配置中的FAQ内容
-  const faqConfig = content || homepageContent.faq;
+  const faqConfig = content || {};
   const faqs = faqConfig.items || [];
   
-  const displayedFaqs = variantOnly ? faqs.slice(0, min || 3) : faqs.slice(0, min || 11);
+  const displayedFaqs = variantOnly ? faqs.slice(0, min || faqs.length) : faqs.slice(0, min || faqs.length);
   
   return (
     <Div id="faq" className="py-16 px-4 bg-card" {...props}>
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-12 text-text">{faqConfig.title}</h2>
+        <h2 className="text-4xl font-bold text-center mb-12 text-text">{faqConfig.title || ""}</h2>
         <div className="space-y-4">
           {displayedFaqs.map((faq: any, i: number) => (
             <details key={i} className="bg-white border border-border rounded-xl p-6 hover:shadow-hover transition-shadow">

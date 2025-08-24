@@ -113,18 +113,6 @@ export const defaultGameContent: GamePageContent = {
       { name: "Twitter", buttonText: "Share on Twitter", color: "bg-blue-500" },
       { name: "Facebook", buttonText: "Share on Facebook", color: "bg-blue-600" }
     ]
-  },
-
-  variants: {
-    title: "Try Different Word Lengths",
-    subtitle: "Challenge yourself with words of different lengths.",
-    items: [
-      { name: '4 Letter Words', icon: '4️⃣', description: 'Quick games with shorter words', slug: 'wordle-4' },
-      { name: '5 Letter Words', icon: '5️⃣', description: 'Classic Wordle experience', slug: 'wordle-5' },
-      { name: '6 Letter Words', icon: '6️⃣', description: 'More challenging puzzles', slug: 'wordle-6' },
-      { name: '7 Letter Words', icon: '7️⃣', description: 'Advanced word challenges', slug: 'wordle-7' },
-      { name: '8 Letter Words', icon: '8️⃣', description: 'Expert level difficulty', slug: 'wordle-8' }
-    ]
   }
 };
 
@@ -134,7 +122,6 @@ type GameSpecificConfig = {
   gameDesc?: Partial<GameDescContent>;
   popularGames?: Partial<GamePageContent['popularGames']>;
   faq?: Partial<GamePageContent['faq']>;
-  variants?: Partial<GamePageContent['variants']>;
   howToPlay?: Partial<HowToPlayContent>;
   vote?: Partial<VoteContent>;
   social?: Partial<SocialContent>;
@@ -577,7 +564,6 @@ export function getGameContent(gameSlug: string): GamePageContent {
     gameDesc: { ...defaultGameContent.gameDesc, ...specific.gameDesc },
     popularGames: specific.popularGames ? { ...defaultGameContent.popularGames, ...specific.popularGames } : defaultGameContent.popularGames,
     faq: specific.faq ? { ...defaultGameContent.faq, ...specific.faq } : defaultGameContent.faq,
-    variants: specific.variants ? { ...defaultGameContent.variants, ...specific.variants } : defaultGameContent.variants,
     howToPlay: specific.howToPlay ? { ...defaultGameContent.howToPlay, ...specific.howToPlay } : defaultGameContent.howToPlay,
     vote: { ...defaultGameContent.vote, ...specific.vote },
     social: { ...defaultGameContent.social, ...specific.social }

@@ -136,11 +136,6 @@ export interface GamePageContent {
     title: string;
     items: FAQItem[];
   };
-  variants: {
-    title: string;
-    subtitle: string;
-    items: VariantItem[];
-  };
   howToPlay: HowToPlayContent;
   vote: VoteContent;
   social: SocialContent;
