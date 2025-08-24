@@ -700,15 +700,177 @@ export const WordFinder = (props: any) => (
   </Div>
 );
 
-export const Social = (props: any) => (
-  <Div className="p-4" {...props}>
-    <h2 className="text-lg font-bold mb-2">📱 Share</h2>
-    <div className="flex gap-2">
-      <button className="bg-blue-500 text-white px-3 py-1 rounded text-sm">Twitter</button>
-      <button className="bg-blue-600 text-white px-3 py-1 rounded text-sm">Facebook</button>
-    </div>
-  </Div>
-);
+export const Social = (props: any) => {
+  const [isClient, setIsClient] = React.useState(false);
+  
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
+  
+  const handleShare = (platform: string, url: string) => {
+    if (typeof window === 'undefined') return;
+    
+    const shareUrl = encodeURIComponent(window.location.href);
+    const shareText = encodeURIComponent('Check out this awesome word game!');
+    
+    let shareLink = '';
+    switch (platform) {
+      case 'facebook':
+        shareLink = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+        break;
+      case 'twitter':
+        shareLink = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`;
+        break;
+      case 'tumblr':
+        shareLink = `https://www.tumblr.com/share/link?url=${shareUrl}&description=${shareText}`;
+        break;
+      case 'messenger':
+        shareLink = `https://www.facebook.com/dialog/send?link=${shareUrl}&app_id=YOUR_APP_ID`;
+        break;
+      case 'snapchat':
+        // Snapchat 分享需要特殊的处理
+        shareLink = url;
+        break;
+      case 'email':
+        shareLink = `mailto:?subject=Check out Wordly&body=${shareText}%0A%0A${shareUrl}`;
+        break;
+      default:
+        shareLink = url;
+    }
+    
+    if (shareLink) {
+      window.open(shareLink, '_blank', 'width=600,height=400');
+    }
+  };
+
+  // 服务器端渲染时显示静态内容
+  if (!isClient) {
+    return (
+      <Div className="py-4 px-4 bg-white" {...props}>
+        <div className="max-w-4xl mx-auto">
+          <div className="flex items-center justify-center gap-4">
+            <div className="text-center mr-6">
+              <div className="text-3xl font-bold text-gray-900">98</div>
+              <div className="text-sm text-gray-600">Shares</div>
+            </div>
+            <div className="flex gap-3">
+              <div className="flex items-center gap-2 bg-blue-600 text-white px-4 py-1 rounded-lg font-medium">
+                <span className="text-lg font-bold">f</span>
+                <span>Share</span>
+              </div>
+              <div className="flex items-center gap-2 bg-black text-white px-4 py-1 rounded-lg font-medium">
+                <span className="text-lg font-bold">𝕏</span>
+                <span>Tweet</span>
+              </div>
+              <div className="flex items-center gap-2 bg-gray-700 text-white px-4 py-1 rounded-lg font-medium">
+                <span className="text-lg font-bold">t</span>
+                <span>Share</span>
+              </div>
+              <div className="flex items-center gap-2 bg-blue-500 text-white px-4 py-1 rounded-lg font-medium">
+                <span className="text-lg">💬</span>
+                <span>Share</span>
+              </div>
+              <div className="flex items-center gap-2 bg-yellow-400 text-white px-4 py-1 rounded-lg font-medium">
+                <span className="text-lg">👻</span>
+                <span>Snap</span>
+              </div>
+              <div className="flex items-center gap-2 bg-gray-500 text-white px-4 py-1 rounded-lg font-medium">
+                <span className="text-lg">✉️</span>
+                <span>Email</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Div>
+    );
+  }
+
+  // 客户端渲染时使用动态配置
+  const { brandConfig } = require('../config/brand-config');
+
+  return (
+    <Div className="py-4 px-4 bg-white" {...props}>
+      <div className="max-w-4xl mx-auto">
+        <div className="flex items-center justify-center gap-4">
+          {/* 分享数量 */}
+          <div className="text-center mr-6">
+            <div className="text-3xl font-bold text-gray-900">{brandConfig.social.shareCount || 98}</div>
+            <div className="text-sm text-gray-600">Shares</div>
+          </div>
+          
+          {/* 社交分享按钮 */}
+          <div className="flex gap-3">
+            {/* Facebook */}
+            {brandConfig.social.facebook && (
+              <button 
+                onClick={() => handleShare('facebook', brandConfig.social.facebook)}
+                className="flex items-center gap-2 bg-blue-600 text-white px-4 py-1 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+              >
+                <span className="text-lg font-bold">f</span>
+                <span>Share</span>
+              </button>
+            )}
+            
+            {/* Twitter/X */}
+            {brandConfig.social.twitter && (
+              <button 
+                onClick={() => handleShare('twitter', brandConfig.social.twitter)}
+                className="flex items-center gap-2 bg-black text-white px-4 py-1 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+              >
+                <span className="text-lg font-bold">𝕏</span>
+                <span>Tweet</span>
+              </button>
+            )}
+            
+            {/* Tumblr */}
+            {brandConfig.social.tumblr && (
+              <button 
+                onClick={() => handleShare('tumblr', brandConfig.social.tumblr)}
+                className="flex items-center gap-2 bg-gray-700 text-white px-4 py-1 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+              >
+                <span className="text-lg font-bold">t</span>
+                <span>Share</span>
+              </button>
+            )}
+            
+            {/* Messenger */}
+            {brandConfig.social.messenger && (
+              <button 
+                onClick={() => handleShare('messenger', brandConfig.social.messenger)}
+                className="flex items-center gap-2 bg-blue-500 text-white px-4 py-1 rounded-lg font-medium hover:bg-blue-600 transition-colors"
+              >
+                <span className="text-lg">💬</span>
+                <span>Share</span>
+              </button>
+            )}
+            
+            {/* Snapchat */}
+            {brandConfig.social.snapchat && (
+              <button 
+                onClick={() => handleShare('snapchat', brandConfig.social.snapchat)}
+                className="flex items-center gap-2 bg-yellow-400 text-white px-4 py-1 rounded-lg font-medium hover:bg-yellow-500 transition-colors"
+              >
+                <span className="text-lg">👻</span>
+                <span>Snap</span>
+              </button>
+            )}
+            
+            {/* Email */}
+            {brandConfig.social.email && (
+              <button 
+                onClick={() => handleShare('email', brandConfig.social.email)}
+                className="flex items-center gap-2 bg-gray-500 text-white px-4 py-1 rounded-lg font-medium hover:bg-gray-600 transition-colors"
+              >
+                <span className="text-lg">✉️</span>
+                <span>Email</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </Div>
+  );
+};
 
 export const registry: Record<string, React.ComponentType<any>> = {
   Hero,

@@ -25,6 +25,11 @@ export interface BrandConfig {
     facebook: string;
     github?: string;
     linkedin?: string;
+    messenger?: string;
+    snapchat?: string;
+    tumblr?: string;
+    email?: string;
+    shareCount?: number;
   };
   author: {
     name: string;
@@ -60,7 +65,12 @@ export const brandConfig: BrandConfig = {
   
   social: {
     twitter: "https://twitter.com/wordly",
-    facebook: "https://facebook.com/wordly"
+    facebook: "https://facebook.com/wordly",
+    messenger: "https://m.me/wordly",
+    snapchat: "https://snapchat.com/add/wordly",
+    tumblr: "https://wordly.tumblr.com",
+    email: "mailto:share@wordly.org",
+    shareCount: 98
   },
   
   author: {

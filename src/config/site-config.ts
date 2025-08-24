@@ -32,7 +32,7 @@ export const siteConfig: SiteConfig = {
       sections: [
         // 按规范顺序：Hero → AdSlot-1 → PopularGames → GameDesc → AdSlot-2 → VariantGrid → Languages → AdSlot-3 → Tools → AdSlot-4 → HowToPlay → FAQ → AdSlot-5 → Vote → Social
         { key: 'Hero', visible: true, props: { ctaPrimary: 'Play Now', useContent: 'hero' } },
-        { key: 'Ad', props: { slotId: 'AD-1', size: 'leaderboard' } }, // Hero下：970×250/728×90
+        { key: 'Ad', visible: true, props: { slotId: 'AD-1', size: 'leaderboard' } }, // Hero下：970×250/728×90
         { key: 'PopularGames', visible: true, props: { max: 32, useContent: 'popularGames' } },
         { key: 'GameDesc', props: { words: 140, useContent: 'gameDesc' } },
         { key: 'Ad', props: { slotId: 'AD-2', size: 'rectangle' } }, // GameDescription下：336×280/300×250
@@ -53,7 +53,7 @@ export const siteConfig: SiteConfig = {
       sections: [
         // 按规范顺序：Hero → AdSlot-1 → PopularGames → GameDesc → AdSlot-2 → HowToPlay → FAQ → Vote → Social
         { key: 'Hero', visible: true, props: { ctaPrimary: 'Play Now', useContent: 'hero' } },
-        { key: 'Ad', props: { slotId: 'GAME-AD-1', size: 'rectangle' } }, // Hero下
+        { key: 'Ad', visible: true, props: { slotId: 'GAME-AD-1', size: 'rectangle' } }, // Hero下
         { key: 'PopularGames', visible: true, props: { max: 12, useContent: 'popularGames' } },
         { key: 'GameDesc', props: { words: 120, useContent: 'gameDesc' } }, // 详情页推荐120-150词
         { key: 'Ad', props: { slotId: 'GAME-AD-2', size: 'banner' } }, // PopularGames下或HowToPlay上方
