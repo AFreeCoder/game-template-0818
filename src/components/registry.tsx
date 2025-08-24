@@ -478,7 +478,7 @@ export const FAQ = ({ content, min, variantOnly, ...props }: any) => {
         <h2 className="text-4xl font-bold text-center mb-12 text-text">{faqConfig.title || ""}</h2>
         <div className="space-y-4">
           {displayedFaqs.map((faq: any, i: number) => (
-            <details key={i} className="bg-white border border-border rounded-xl p-6 hover:shadow-hover transition-shadow">
+            <details key={i} open className="bg-white border border-border rounded-xl p-6 hover:shadow-hover transition-shadow">
               <summary className="font-bold text-lg cursor-pointer text-text flex items-center">
                 <span className="mr-3 text-brand">{i + 1}.</span>
                 {faq.question}

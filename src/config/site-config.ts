@@ -42,7 +42,7 @@ export const siteConfig: SiteConfig = {
         { key: 'Tools', visible: true, props: { useContent: 'tools' } },
         { key: 'Ad', props: { slotId: 'AD-4', size: 'rectangle' } }, // GameToolsSection下：300×250
         { key: 'HowToPlay', visible: true },
-        { key: 'FAQ', visible: true, props: { min: 6 } }, // 规范要求首页≥6条FAQ
+        { key: 'FAQ', visible: true, props: { min: 6, useContent: 'faq' } }, // 规范要求首页≥6条FAQ
         { key: 'Ad', props: { slotId: 'AD-5', size: 'leaderboard' } }, // FAQ下：728×90/320×100
         { key: 'Vote' }, 
         { key: 'Social' }

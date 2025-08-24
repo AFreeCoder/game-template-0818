@@ -40,48 +40,10 @@ export default async function GamePage({ params }: GamePageProps) {
   const gameFAQs = gameContent.faq.items;
   
   // 找到对应的页面配置
-  const page = siteConfig.pages.find(p => p.path === `/games/${slug}`);
+  const page = siteConfig.pages.find(p => p.path === `/games/[slug]`);
   
   if (!page) {
-    // 如果没有具体配置，使用默认的游戏页面配置
-    const defaultGamePage: PageConfig = {
-      path: `/games/${slug}`,
-      sections: [
-        { key: 'Hero', visible: true, props: { ctaPrimary: 'Play Now', gameTitle: slug } },
-        { key: 'GameDesc', props: { words: 120 } },
-        { key: 'Ad', props: { slotId: 'GAME-AD-1' } },
-        { key: 'PopularGames', visible: true, props: { max: 12, useContent: 'popularGames' } },
-        { key: 'HowToPlay', visible: true },
-        { key: 'FAQ', visible: true, props: { min: 5 } },
-        { key: 'Ad', props: { slotId: 'GAME-AD-2' } },
-        { key: 'Vote' },
-        { key: 'Social' }
-      ]
-    };
-    
-      return (
-    <>
-      <GamePageJsonLd
-        game={{
-          name: gameTitle,
-          description: gameDescription,
-          url: gameUrl,
-          image: `${brandConfig.baseUrl}/api/og?game=${slug}`
-        }}
-        faqs={gameFAQs}
-        breadcrumbs={breadcrumbItems}
-      />
-      <ContentProvider content={gameContent}>
-        <main className="bg-bg">
-          {/* 面包屑导航 - 仅在详情页显示 */}
-          <div className="max-w-6xl mx-auto px-4 pt-4">
-            <Breadcrumb items={breadcrumbItems} />
-          </div>
-          <PageRenderer sections={defaultGamePage.sections} />
-        </main>
-      </ContentProvider>
-    </>
-  );
+    notFound();
   }
 
   return (
