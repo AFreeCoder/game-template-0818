@@ -497,57 +497,190 @@ export const FAQ = ({ content, min, variantOnly, ...props }: any) => {
 export const Vote = (props: any) => {
   const [selectedRating, setSelectedRating] = React.useState(0);
   const [hoverRating, setHoverRating] = React.useState(0);
+  const [showFireworks, setShowFireworks] = React.useState(false);
+  
+  // 根据评分4.1，显示4颗星星点亮
+  const currentRating = 4.1;
+  const filledStars = Math.floor(currentRating);
+  
+  const handleStarClick = (star: number) => {
+    setSelectedRating(star);
+    setShowFireworks(true);
+    // 3秒后隐藏烟花效果
+    setTimeout(() => setShowFireworks(false), 3000);
+  };
   
   return (
-    <Div className="py-16 px-4 bg-bg" {...props}>
-      <div className="max-w-2xl mx-auto text-center">
-        <h2 className="text-4xl font-bold mb-4 text-text">Rate Wordly:</h2>
-        
-        {/* 星级评分 */}
-        <div className="mb-6">
-          <div className="flex justify-center gap-2 mb-4">
+    <Div className="py-8 px-4 bg-amber-50 relative overflow-hidden" {...props}>
+      {/* 烟花效果 */}
+      {showFireworks && (
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="firework firework-1">✨</div>
+          <div className="firework firework-2">💫</div>
+          <div className="firework firework-3">⭐</div>
+          <div className="firework firework-4">🌟</div>
+          <div className="firework firework-5">💫</div>
+          <div className="firework firework-6">✨</div>
+          <div className="firework firework-7">⭐</div>
+          <div className="firework firework-8">🌟</div>
+        </div>
+      )}
+      
+      <div className="max-w-4xl mx-auto">
+        {/* 标题和评分行 - 更紧凑的布局 */}
+        <div className="flex items-center justify-center gap-6">
+          <h2 className="text-2xl font-bold text-gray-800">Rate Wordly:</h2>
+          
+          {/* 星级评分 - 根据当前评分显示点亮状态 */}
+          <div className="flex items-center gap-1">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
                 key={star}
-                className={`text-4xl transition-colors ${
-                  star <= (hoverRating || selectedRating) 
+                className={`text-2xl transition-colors ${
+                  star <= (hoverRating || selectedRating || filledStars) 
                     ? 'text-yellow-400' 
                     : 'text-gray-300'
                 }`}
                 onMouseEnter={() => setHoverRating(star)}
                 onMouseLeave={() => setHoverRating(0)}
-                onClick={() => setSelectedRating(star)}
+                onClick={() => handleStarClick(star)}
               >
                 ★
               </button>
             ))}
           </div>
           
-          <div className="flex justify-center gap-4 text-sm text-gray-600">
-            <span>Awful</span>
-            <span>Poor</span>
-            <span>Average</span>
-            <span>Good</span>
-            <span>Excellent</span>
-          </div>
-        </div>
-        
-        {/* 当前评分显示 */}
-        <div className="bg-card rounded-xl p-8 shadow-lg">
-          <div className="text-6xl font-bold text-brand mb-2">4.7</div>
-          <div className="text-gray-600 mb-4">/ 5</div>
-          <div className="text-2xl text-gray-700 mb-4">20,148 votes</div>
-          
-          <div className="flex justify-center gap-4">
-            <button className="bg-brand text-brand-foreground px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity">
-              Submit Rating
-            </button>
-            <button className="border-2 border-brand text-brand px-6 py-2 rounded-lg font-medium hover:bg-brand hover:text-brand-foreground transition-colors">
-              View Reviews
-            </button>
+          {/* 评分显示 */}
+          <div className="flex items-center gap-2">
+            <span className="text-xl font-bold text-gray-800">4.1/5</span>
+            <span className="text-base text-gray-600">3,257 votes</span>
           </div>
         </div>
       </div>
+      
+      <style jsx>{`
+        .firework {
+          position: absolute;
+          font-size: 1.5rem;
+          animation: firework-animation 2s ease-out forwards;
+          opacity: 0;
+          pointer-events: none;
+        }
+        
+        .firework-1 {
+          top: 15%;
+          left: 15%;
+          animation-delay: 0s;
+        }
+        
+        .firework-2 {
+          top: 25%;
+          right: 20%;
+          animation-delay: 0.1s;
+        }
+        
+        .firework-3 {
+          top: 45%;
+          left: 45%;
+          animation-delay: 0.2s;
+        }
+        
+        .firework-4 {
+          bottom: 25%;
+          left: 25%;
+          animation-delay: 0.3s;
+        }
+        
+        .firework-5 {
+          bottom: 15%;
+          right: 15%;
+          animation-delay: 0.4s;
+        }
+        
+        .firework-6 {
+          top: 35%;
+          left: 35%;
+          animation-delay: 0.5s;
+        }
+        
+        .firework-7 {
+          top: 55%;
+          right: 35%;
+          animation-delay: 0.6s;
+        }
+        
+        .firework-8 {
+          bottom: 35%;
+          right: 35%;
+          animation-delay: 0.7s;
+        }
+        
+        @keyframes firework-animation {
+          0% {
+            opacity: 0;
+            transform: scale(0) translateY(0);
+          }
+          20% {
+            opacity: 1;
+            transform: scale(1) translateY(-10px);
+          }
+          40% {
+            opacity: 1;
+            transform: scale(1.3) translateY(-20px);
+          }
+          60% {
+            opacity: 0.8;
+            transform: scale(1.1) translateY(-15px);
+          }
+          80% {
+            opacity: 0.4;
+            transform: scale(0.9) translateY(-5px);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(0.5) translateY(0);
+          }
+        }
+        
+        /* 添加更多烟花粒子效果 */
+        .firework::before,
+        .firework::after {
+          content: '';
+          position: absolute;
+          width: 4px;
+          height: 4px;
+          background: radial-gradient(circle, #ff6b6b, transparent);
+          border-radius: 50%;
+          animation: particle-animation 1.5s ease-out forwards;
+        }
+        
+        .firework::before {
+          top: -10px;
+          left: -10px;
+          animation-delay: 0.2s;
+        }
+        
+        .firework::after {
+          bottom: -10px;
+          right: -10px;
+          animation-delay: 0.4s;
+        }
+        
+        @keyframes particle-animation {
+          0% {
+            opacity: 0;
+            transform: scale(0) translate(0, 0);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1) translate(10px, -10px);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(0) translate(20px, -20px);
+          }
+        }
+      `}</style>
     </Div>
   );
 };
