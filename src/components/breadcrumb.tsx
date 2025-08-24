@@ -15,10 +15,10 @@ export function Breadcrumb({ items, className = "" }: BreadcrumbProps) {
 
   return (
     <nav 
-      className={`bg-gray-50 rounded-lg px-4 py-3 mb-6 ${className}`}
+      className={`bg-gray-100 w-full py-3 ${className}`}
       aria-label="Breadcrumb"
     >
-      <ol className="flex items-center space-x-2 text-sm">
+      <ol className="flex items-center space-x-2 text-sm max-w-6xl mx-auto px-4">
         {items.map((item, index) => (
           <li key={index} className="flex items-center">
             {index > 0 && (
@@ -36,7 +36,7 @@ export function Breadcrumb({ items, className = "" }: BreadcrumbProps) {
             {index === items.length - 1 ? (
               // 当前页面（最后一项）不需要链接
               <span 
-                className="text-gray-900 font-medium capitalize"
+                className="text-gray-900 font-bold capitalize"
                 aria-current="page"
               >
                 {item.name}
@@ -45,7 +45,7 @@ export function Breadcrumb({ items, className = "" }: BreadcrumbProps) {
               // 其他项目显示为链接
               <Link 
                 href={item.url}
-                className="text-gray-600 hover:text-brand transition-colors font-medium hover:underline"
+                className="text-gray-600 hover:text-brand transition-colors font-bold hover:underline"
               >
                 {item.name}
               </Link>

@@ -61,9 +61,7 @@ export default async function GamePage({ params }: GamePageProps) {
       <ContentProvider content={gameContent}>
         <main className="bg-bg">
           {/* 面包屑导航 - 仅在详情页显示 */}
-          <div className="max-w-6xl mx-auto px-4 pt-4">
-            <Breadcrumb items={breadcrumbItems} />
-          </div>
+          <Breadcrumb items={breadcrumbItems} />
           <PageRenderer sections={page.sections} />
         </main>
       </ContentProvider>
