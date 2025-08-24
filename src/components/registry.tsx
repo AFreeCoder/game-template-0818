@@ -216,12 +216,12 @@ export const PopularGames = ({ content, max, ...props }: any) => {
             <div
               key={index}
               onClick={() => handleGameClick(game)}
-              className="bg-card rounded-xl p-6 hover:shadow-hover transition-shadow cursor-pointer border border-border"
+              className="bg-card rounded-xl p-6 hover:shadow-hover transition-shadow border border-border"
             >
               <div className="text-4xl mb-4 text-center">{game.icon}</div>
               <h3 className="font-bold text-lg mb-2 text-center text-text">{game.name}</h3>
               <p className="text-sm text-gray-600 text-center leading-relaxed">{game.description}</p>
-              <button className="w-full mt-4 bg-brand text-brand-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-opacity">
+              <button className="w-full mt-4 bg-brand text-brand-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-opacity cursor-pointer">
                 Play
               </button>
             </div>
@@ -279,7 +279,7 @@ export const VariantGrid = ({ content, ...props }: any) => {
             <div
               key={variant.slug || index}
               onClick={() => handleVariantClick(variant)}
-              className="bg-white rounded-xl p-6 hover:shadow-hover transition-shadow cursor-pointer border border-border"
+              className="bg-white rounded-xl p-6 hover:shadow-hover transition-shadow border border-border"
             >
               <div className="text-center">
                 <div className="text-4xl mb-4">{variant.icon}</div>
@@ -287,7 +287,7 @@ export const VariantGrid = ({ content, ...props }: any) => {
                 <p className="text-sm text-gray-600 leading-relaxed mb-4">
                   {variant.description}
                 </p>
-                <button className="w-full bg-brand text-brand-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                <button className="w-full bg-brand text-brand-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-opacity cursor-pointer">
                   Play
                 </button>
               </div>
@@ -479,7 +479,7 @@ export const FAQ = ({ content, min, variantOnly, ...props }: any) => {
         <div className="space-y-4">
           {displayedFaqs.map((faq: any, i: number) => (
             <details key={i} open className="bg-white border border-border rounded-xl p-6 hover:shadow-hover transition-shadow">
-              <summary className="font-bold text-lg cursor-pointer text-text flex items-center">
+              <summary className="font-bold text-lg text-text flex items-center">
                 <span className="mr-3 text-brand">{i + 1}.</span>
                 {faq.question}
               </summary>
